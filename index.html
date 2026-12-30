@@ -90,14 +90,6 @@
 <div id="scale-indicator">1:—</div>
 
 <div id="panels">
-  <div class="panel" data-panel="basemaps">
-    <div class="panel-header">Basemaps <span class="chevron">▾</span></div>
-    <div class="panel-body">
-      <div id="basemap-list"></div>
-      <div id="road-toggle-row" style="margin-top:8px; padding-top:8px; border-top:1px solid #ddd;"></div>
-    </div>
-  </div>
-
   <div class="panel" data-panel="orthomosaics">
     <div class="panel-header">Orthomosaics <span class="chevron">▾</span></div>
     <div class="panel-body" id="ortho-list"></div>
@@ -106,6 +98,14 @@
   <div class="panel" data-panel="georeferenced">
     <div class="panel-header">Map Overlays <span class="chevron">▾</span></div>
     <div class="panel-body" id="georef-list"></div>
+  </div>
+
+  <div class="panel" data-panel="basemaps">
+    <div class="panel-header">Basemaps <span class="chevron">▾</span></div>
+    <div class="panel-body">
+      <div id="basemap-list"></div>
+      <div id="road-toggle-row" style="margin-top:8px; padding-top:8px; border-top:1px solid #ddd;"></div>
+    </div>
   </div>
 </div>
 
@@ -180,7 +180,7 @@
       tileSize: 256,
       scheme: 'tms',
       defaultOpacity: 0.85,
-      defaultOn: true
+      defaultOn: false
     }
   ];
 
