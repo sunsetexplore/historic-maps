@@ -83,11 +83,107 @@
       font-weight: 600;
       color: #333;
     }
+
+    /* ---- Logo and "About this site" pop-up ---- */
+    #site-logo {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 9px 10px 7px;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      font: 600 12px/1.2 -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #555;
+      cursor: pointer;
+    }
+
+    #site-logo:hover { background: #f3f3f3; }
+    #site-logo:focus-visible, #site-about button:focus-visible { outline: 2px solid #1a66cc; outline-offset: 2px; }
+    #site-logo svg { display: block; width: 150px; height: auto; }
+
+    /* Narrow windows: the logo alone and smaller, so it stays clear of the layer panels */
+    @media (max-width: 480px) {
+      #site-logo { padding: 8px 6px; }
+      #site-logo svg { width: 86px; }
+      #site-logo span { display: none; }
+    }
+
+    /* Moves the zoom buttons down to make room for the logo */
+    .maplibregl-ctrl-top-left { top: 70px; }
+
+    #site-about {
+      box-sizing: border-box;
+      width: 420px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 64px);
+      overflow: auto;
+      padding: 20px 24px 22px;
+      border: 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      font-size: 14px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    #site-about::backdrop { background: rgba(0,0,0,0.4); }
+    #site-about h2 { margin: 0 32px 10px 0; font-size: 18px; line-height: 1.3; }
+    #site-about p { margin: 0 0 10px; }
+    #site-about p:last-child { margin-bottom: 0; }
+
+    #site-about-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      font-size: 22px;
+      line-height: 1;
+      color: #555;
+      cursor: pointer;
+    }
+
+    #site-about-close:hover { background: #f3f3f3; }
   </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="scale-indicator">1:—</div>
+
+<!-- ---- Logo and "About this site" pop-up ---- -->
+<button id="site-logo" type="button" aria-label="Bexar Maps: about this site" aria-haspopup="dialog">
+  <!-- LOGO: one line per letter, fill is its color -->
+  <svg aria-hidden="true" viewBox="57 111 532 86" fill-rule="evenodd">
+    <path fill="#EF426F" d="M57.46 111L57.46 197L97.27 197L97.27 133L70.27 133L70.27 111ZM70.27 145L70.27 185L84.46 185L84.46 145Z"/>
+    <path fill="#00B2A9" d="M168.27 164.27L168.27 144.82C168.27 123.32 154.17 111.45 135.7 111.45C117.23 111.45 103.22 123.32 103.22 144.82L103.22 164.48C103.22 184.75 118.06 196.55 135.7 196.55C153.86 196.55 160.2 186.7 160.35 186.58L150.08 174.37C143.08 179.97 139.67 179.75 135.7 179.75C128.96 179.75 121.7 175.97 121.7 164.27ZM121.7 148C121.7 132.49 128.41 128.2 135.7 128.2C142.99 128.2 149.9 132.49 149.9 148Z"/>
+    <path fill="#FF8200" d="M171.35 111L187.86 153.66L171.47 197L184.22 197L194.4 169.63L204.53 197L218.33 197L201.72 153.56L218.06 111L205.01 111L195.02 138.14L185.05 111Z"/>
+    <path fill="#EF426F" d="M223 197L223 144.78C223 123.37 237.31 111.33 255.5 111.33C273.69 111.33 288 123.37 288 144.78L288 197L270 197L270 175.27L240.8 175.27L240.8 197ZM240.8 159L270 159L270 149.08C270 134.29 264.07 128.16 255.4 128.16C246.73 128.16 240.8 134.29 240.8 149.08Z"/>
+    <path fill="#00B2A9" d="M297 111L297 197L309.78 197L309.78 175L316.92 175L324.91 197L339.03 197L330.59 175L336.78 175L336.78 111ZM309.78 123L309.78 163L324 163L324 123Z"/>
+    <path fill="#FF8200" d="M366.46 111L366.46 197L379.27 197L379.27 144.47L391.91 175.04L404.46 144.39L404.46 197L417.27 197L417.27 111L404.33 111L391.96 141.85L379.41 111Z"/>
+    <path fill="#00B2A9" d="M426 197L426 144.78C426 123.37 440.31 111.33 458.5 111.33C476.69 111.33 491 123.37 491 144.78L491 197L473 197L473 175.27L443.8 175.27L443.8 197ZM443.8 159L473 159L473 149.08C473 134.29 467.07 128.16 458.4 128.16C449.73 128.16 443.8 134.29 443.8 149.08Z"/>
+    <path fill="#EF426F" d="M500 111L500 197L512.78 197L512.78 175L539.78 175L539.78 111ZM512.78 123L512.78 163L527 163L527 123Z"/>
+    <path fill="#00B2A9" d="M586.78 111L547 111L547 156L574 156L574 185L547 185L547 197L586.78 197L586.78 144.22L559.78 144.22L559.78 123L586.78 123Z"/>
+  </svg>
+  <span>About this site</span>
+</button>
+
+<dialog id="site-about" aria-labelledby="site-about-title">
+  <button id="site-about-close" type="button" aria-label="Close">×</button>
+  <!-- ABOUT TEXT: edit the words between the tags below. Each <p>...</p> is one paragraph. -->
+  <h2 id="site-about-title">About this site</h2>
+  <p>Hi - Bexar Maps is a website I made because I'm a San Antonio native and have always been a history nerd. I like seeing change over time and context about where things are, and were. I love San Antonio and hopefully others who have a similar interest can find this map interesting. It is a work in progress, and I'll be adding more historical aerials, images and maps as I find them and make time to process them.</p>
+  <!-- END ABOUT TEXT -->
+</dialog>
 
 <div id="panels">
   <div class="panel" data-panel="orthomosaics">
@@ -432,6 +528,17 @@
       const chevron = header.querySelector('.chevron');
       chevron.textContent = body.classList.contains('collapsed') ? '▸' : '▾';
     });
+  });
+</script>
+<script>
+  // ---- Logo and "About this site" pop-up ----
+  const siteAbout = document.getElementById('site-about');
+  document.getElementById('site-logo').addEventListener('click', () => siteAbout.showModal());
+  document.getElementById('site-about-close').addEventListener('click', () => siteAbout.close());
+  // A click outside the box closes it too (Esc already does)
+  siteAbout.addEventListener('click', (e) => {
+    const r = siteAbout.getBoundingClientRect();
+    if (e.target === siteAbout && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) siteAbout.close();
   });
 </script>
 </body>
